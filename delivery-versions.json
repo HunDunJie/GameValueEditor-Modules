@@ -59,6 +59,18 @@
       "version": "1.0.7",
       "evidence": "artifacts/deskrawl/local-review-20261114/GameValueEditor.Module.Deskrawl-v1.0.7.zip",
       "sha256": "5AAE65D0A85D1D7E0CE5F631BE9A5505DA8778B2781E7E1E76F5D7D256F1B811"
+    },
+    {
+      "tagPrefix": "guaji-fumo-v",
+      "version": "0.0.1",
+      "evidence": "artifacts/guaji-fumo/local-20261127-164439/GameValueEditor.Module.GuajiFumo-v0.0.1-local.zip",
+      "sha256": "CC58CCF81F498A35FB2C951F8D9409A763C1C1736F615B701AD8014D249886F4"
+    },
+    {
+      "tagPrefix": "guaji-fumo-v",
+      "version": "0.0.2",
+      "evidence": "artifacts/guaji-fumo/local-20261127-184415/GameValueEditor.Module.GuajiFumo-v0.0.2-local.zip",
+      "sha256": "440E8D70744022E88671BB4EC367663687810FEB0A1645AA447384CF5D8F737F"
     }
   ]
 }

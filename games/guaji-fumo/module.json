@@ -1,0 +1,17 @@
+{
+  "id": "game.guaji-fumo", "version": "0.0.3", "displayName": "挂机伏魔录专属修改模块",
+  "gameDisplayName": "挂机伏魔录", "description": "运行中修改资源、205种背包物品及已有角色成长，使用游戏自身刷新与保存；无需重开游戏。",
+  "assemblyFile": "GameValueEditor.Modules.GuajiFumo.dll", "hostApiVersion": 8, "minimumHostVersion": "0.5.5",
+  "supportsUnlistedBuildValidation": true,
+  "processNames": ["gamestart", "GuajiFumo"],
+  "compatibleBuilds": [{
+    "executableSha256": "CEDCCA78917636EB76357DB11CB83DB96089D7C09C7B53E8E7A22378F9C41F36",
+    "gameAssemblySha256": "", "metadataSha256": "",
+    "packageSha256": "207578F92E03B29C46161F0C8181818890E1A69D877689A32FF2998103A5BF4D"
+  }],
+  "editors": [
+    {"id": "game.guaji-fumo.resources", "displayName": "资源", "order": 100, "sessionOnly": false},
+    {"id": "game.guaji-fumo.inventory", "displayName": "背包", "order": 200, "sessionOnly": false},
+    {"id": "game.guaji-fumo.characters", "displayName": "角色成长", "order": 300, "sessionOnly": false}
+  ]
+}

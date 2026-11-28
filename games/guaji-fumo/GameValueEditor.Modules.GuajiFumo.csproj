@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>GameValueEditor.Modules.GuajiFumo</AssemblyName>
+    <RootNamespace>GameValueEditor.Modules.GuajiFumo</RootNamespace>
+    <ModuleVersion Condition="'$(ModuleVersion)' == ''">0.0.3</ModuleVersion><Version>$(ModuleVersion)</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../sdk/GameValueEditor.ModuleSdk/GameValueEditor.ModuleSdk.csproj" Private="false" />
+    <Compile Remove="tests/**/*.cs;tools/tests/**/*.cs" />
+    <EmbeddedResource Include="src/runtime.cjs" LogicalName="GuajiFumo.Runtime.js" />
+    <EmbeddedResource Include="src/renderer.cjs" LogicalName="GuajiFumo.Renderer.js" />
+    <None Update="module.json" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="GameValueEditor.Modules.GuajiFumo.Tests" />
+  </ItemGroup>
+</Project>
