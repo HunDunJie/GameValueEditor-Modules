@@ -61,6 +61,12 @@
       "sha256": "5AAE65D0A85D1D7E0CE5F631BE9A5505DA8778B2781E7E1E76F5D7D256F1B811"
     },
     {
+      "tagPrefix": "deskrawl-v",
+      "version": "1.0.9",
+      "evidence": "artifacts/deskrawl/local-review-20261202/GameValueEditor.Module.Deskrawl-v1.0.9.zip",
+      "sha256": "61B8F95C3823DE6FDD9107EE56CDFBF4EB48581EF2DC7A41920650124F44DBAD"
+    },
+    {
       "tagPrefix": "guaji-fumo-v",
       "version": "0.0.1",
       "evidence": "artifacts/guaji-fumo/local-20261127-164439/GameValueEditor.Module.GuajiFumo-v0.0.1-local.zip",

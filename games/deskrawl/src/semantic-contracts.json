@@ -388,6 +388,17 @@
           "Player|stat-multiplier",
           "Player|stat-conversions"
         ]
+      },
+      {
+        "Instructions": 411,
+        "Hash": "DC70646C660E56C74B3879C09FB66833F100F65D9A559758FEEBFAADC5E2EDBA",
+        "RequiredTargets": [
+          "Player|stat-primary",
+          "Player|stat-secondary",
+          "Player|stat-modifiers",
+          "Player|stat-multiplier",
+          "Player|stat-conversions"
+        ]
       }
     ]
   },
@@ -573,6 +584,14 @@
       {
         "Instructions": 49,
         "Hash": "79A2F4F25B444AB1DF2070DDB29A550D23C71966A065FD8BC11258BED3429AA4"
+      },
+      {
+        "Instructions": 49,
+        "Hash": "AE747957CD91044CCB96D412CDDB54BA928D1757C33F595C49168B8599C4CF9A",
+        "RequiredTargets": [
+          "SaveSystem|collect-loadout-save",
+          "SaveSystem|persist-collected-save"
+        ]
       }
     ]
   },
@@ -650,7 +669,13 @@
     ],
     "Instructions": 113,
     "Hash": "EFD2F42E81D9BC23BFFFFCADB4CFF72E1DCAE81550E5BC04E9BBD1A407B5EF63",
-    "LegacyHash": null
+    "LegacyHash": null,
+    "ReviewedVariants": [
+      {
+        "Instructions": 113,
+        "Hash": "698528443A279D39B332D3F885E501E8ACD54858E912AB4CF528D93CEDDFB259"
+      }
+    ]
   },
   {
     "Role": "Player|stat-modifiers",
@@ -665,7 +690,13 @@
     ],
     "Instructions": 418,
     "Hash": "A1D3235EC9ECC3AF6BB2800C15AF35A9AC8FAC96515EA6B162B013C61B6017DE",
-    "LegacyHash": null
+    "LegacyHash": null,
+    "ReviewedVariants": [
+      {
+        "Instructions": 418,
+        "Hash": "6C90CC3FE75285308E17A3DE3FABDFB109DE080835CA48FFDCBE35141D6C83FF"
+      }
+    ]
   },
   {
     "Role": "Player|stat-multiplier",
@@ -680,7 +711,13 @@
     ],
     "Instructions": 122,
     "Hash": "BF09D04D99BEBEA8A5CF4D345F9D5917638BDCA42B91FB57B37CA11542E32047",
-    "LegacyHash": null
+    "LegacyHash": null,
+    "ReviewedVariants": [
+      {
+        "Instructions": 122,
+        "Hash": "34EE4946609A05496AA385221641720F216E39E6CF29F52DEF5C5715DF2837B9"
+      }
+    ]
   },
   {
     "Role": "Player|stat-conversions",
@@ -695,7 +732,13 @@
     ],
     "Instructions": 175,
     "Hash": "D159A7C61E408C8800AD1DA779D708A6A2B7C8F5D94EBEFECB972F88E6819FDB",
-    "LegacyHash": null
+    "LegacyHash": null,
+    "ReviewedVariants": [
+      {
+        "Instructions": 175,
+        "Hash": "3AEE6E49F95BADAEF86AE1BE4E968450D097DACBEDFB3E9F841716840E1DC74A"
+      }
+    ]
   },
   {
     "Role": "Player|level-refresh",
@@ -707,7 +750,13 @@
     "Parameters": [],
     "Instructions": 68,
     "Hash": "C4C3772D4AA5385FE31A206AE19A3769EE3FBB7533688B1D83EC918F4C647959",
-    "LegacyHash": null
+    "LegacyHash": null,
+    "ReviewedVariants": [
+      {
+        "Instructions": 68,
+        "Hash": "C75C7AA7CE9D2DB0CD88CAF26E45D9586E75171DF46957DFA8E6E86A57B32222"
+      }
+    ]
   },
   {
     "Role": "Player|xp-refresh",
@@ -807,6 +856,16 @@
     "LegacyHash": null,
     "RequiredTargets": [
       "SaveSystem|collect-loadout-save"
+    ],
+    "ReviewedVariants": [
+      {
+        "Instructions": 49,
+        "Hash": "AE747957CD91044CCB96D412CDDB54BA928D1757C33F595C49168B8599C4CF9A",
+        "RequiredTargets": [
+          "SaveSystem|collect-loadout-save",
+          "SaveSystem|persist-collected-save"
+        ]
+      }
     ]
   },
   {
@@ -822,6 +881,15 @@
     "LegacyHash": null,
     "RequiredTargets": [
       "PlayerTalentBook|loadout-items"
+    ],
+    "ReviewedVariants": [
+      {
+        "Instructions": 3981,
+        "Hash": "110AEE9D04593E741BACC19E2DB2F9A9BF3C8D0D2701FCEC21E8749445094D75",
+        "RequiredTargets": [
+          "PlayerTalentBook|loadout-items"
+        ]
+      }
     ]
   },
   {
@@ -877,6 +945,25 @@
     ],
     "Instructions": 319,
     "Hash": "27D5528CDA1199C7E8620CAA1328BB4CB8F97D07EA0B66116349F88DCA62DD84",
+    "LegacyHash": null,
+    "OwnerAliases": [
+      "rx"
+    ]
+  },
+  {
+    "Role": "SaveSystem|persist-collected-save",
+    "Image": "Assembly-CSharp.dll",
+    "Namespace": "",
+    "Owner": "SaveSystem",
+    "Static": false,
+    "Result": "System.Void",
+    "Parameters": [
+      "SaveData",
+      "SavedStash",
+      "System.Boolean"
+    ],
+    "Instructions": 557,
+    "Hash": "934C89EDF4452D633357180AC45F8F85239506778879AC4841D18CE7DE597F71",
     "LegacyHash": null
   }
 ]

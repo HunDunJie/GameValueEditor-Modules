@@ -1,6 +1,6 @@
 {
   "id": "game.deskrawl",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "displayName": "Deskrawl（桌面破坏神）专属修改模块",
   "gameDisplayName": "桌面破坏神",
   "description": "提供人物、装备生成、掉落规则、钓鱼、中文材料及已有可堆叠背包物品编辑；持久字段走游戏保存链。",
@@ -16,6 +16,11 @@
       "executableSha256": "7E3D03F93C507F9109611DC17414EE8F730BA730AED09D28AD0E4689E5726BEE",
       "gameAssemblySha256": "F8221364BE8101C60D76BE3E031F2CD5BE376A7FB6B9B73A7CFB45E2A52A9FAB",
       "metadataSha256": "F5CF7BA1BBD13CB099EA231AC89ED772F10C9F28D329F5DAB9BC805A3809B802"
+    },
+    {
+      "executableSha256": "7E3D03F93C507F9109611DC17414EE8F730BA730AED09D28AD0E4689E5726BEE",
+      "gameAssemblySha256": "A70FFE4A9888A720DF9F9FF3F0D3EFEFAF07A734A5600B2C561686253FFA926F",
+      "metadataSha256": "F43B8E96F886920926079E571C44859EA3376D426910DB3042F09C71225B9428"
     }
   ],
   "editors": [

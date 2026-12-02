@@ -432,8 +432,14 @@ internal static class DeskrawlBuild
     internal const string GameAssembly = "F8221364BE8101C60D76BE3E031F2CD5BE376A7FB6B9B73A7CFB45E2A52A9FAB";
     internal const string Metadata = "F5CF7BA1BBD13CB099EA231AC89ED772F10C9F28D329F5DAB9BC805A3809B802";
 
+    private const string GameAssembly120 = "A70FFE4A9888A720DF9F9FF3F0D3EFEFAF07A734A5600B2C561686253FFA926F";
+    private const string Metadata120 = "F43B8E96F886920926079E571C44859EA3376D426910DB3042F09C71225B9428";
+
     internal static bool IsKnown(GameBuildIdentity identity) =>
         identity.ExecutableSha256.Equals(Executable, StringComparison.OrdinalIgnoreCase) &&
-        identity.GameAssemblySha256.Equals(GameAssembly, StringComparison.OrdinalIgnoreCase) &&
-        identity.MetadataSha256.Equals(Metadata, StringComparison.OrdinalIgnoreCase);
+        (MatchesComponents(identity, GameAssembly, Metadata) || MatchesComponents(identity, GameAssembly120, Metadata120));
+
+    private static bool MatchesComponents(GameBuildIdentity identity, string gameAssembly, string metadata) =>
+        identity.GameAssemblySha256.Equals(gameAssembly, StringComparison.OrdinalIgnoreCase) &&
+        identity.MetadataSha256.Equals(metadata, StringComparison.OrdinalIgnoreCase);
 }

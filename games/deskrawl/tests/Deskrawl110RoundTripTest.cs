@@ -20,7 +20,7 @@ public sealed class Deskrawl110RoundTripTest : IModuleLiveTest
         var (process, build) = await LiveTestSupport.CreateContextAsync(live);
         var adapter = new DeskrawlGameAdapter();
         LiveTestSupport.Assert(adapter.GetCompatibilityDiagnostics(process, build)
-            .Count(d => d.Status == GameCompatibilityDiagnosticStatus.Passed) == 8,
+            .Count(d => d.DisplayName != "当前构建" && d.Status == GameCompatibilityDiagnosticStatus.Passed) == 8,
             "All capabilities must validate before round trips.");
         long Read(string key) => long.Parse(adapter.ReadField(process, key).DisplayValue, CultureInfo.InvariantCulture);
         void Write(string key, long target)

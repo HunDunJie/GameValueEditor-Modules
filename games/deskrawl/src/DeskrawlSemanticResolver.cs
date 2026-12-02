@@ -11,7 +11,7 @@ internal sealed class DeskrawlSemanticResolver(Il2CppRuntimeResolver runtime, st
     private sealed record CodeVariant(int Instructions, string Hash, string[]? RequiredTargets = null);
     private sealed record Contract(string Role, string Image, string Namespace, string Owner,
         bool Static, string Result, string[] Parameters, int Instructions, string Hash, string? LegacyHash,
-        CodeVariant[]? ReviewedVariants = null, string[]? RequiredTargets = null);
+        CodeVariant[]? ReviewedVariants = null, string[]? RequiredTargets = null, string[]? OwnerAliases = null);
 
     private static readonly IReadOnlyDictionary<string, Contract> Contracts = Load();
     private static readonly ConcurrentDictionary<string, Il2CppRuntimeResolver.NativeMethod> Cache = new();
@@ -90,20 +90,25 @@ internal sealed class DeskrawlSemanticResolver(Il2CppRuntimeResolver runtime, st
         if (_owners.TryGetValue(owner, out var selected))
             return Cache[cacheKey] = UniqueProof(Candidates(selected));
 
-        // The observed alias is a fast candidate only. Its full method proof must
-        // pass; otherwise search bounded opaque types, never advance a name/ordinal.
-        try
+        // Observed aliases locate candidates. Each must pass the same method proof.
+        var hinted = new List<(ulong klass, Il2CppRuntimeResolver.NativeMethod method)>();
+        foreach (var alias in (contract.OwnerAliases ?? []).Prepend(contract.Owner))
         {
-            var hint = runtime.Class(contract.Image, contract.Namespace, contract.Owner);
-            var matches = Candidates(hint);
-            if (matches.Count == 1)
+            try
             {
-                _owners[owner] = hint;
-                return Cache[cacheKey] = matches[0];
+                var klass = runtime.Class(contract.Image, contract.Namespace, alias);
+                hinted.AddRange(Candidates(klass).Select(method => (klass, method)));
             }
-            if (matches.Count > 1) throw new InvalidOperationException("语义候选不唯一。");
+            catch (InvalidOperationException) { /* Missing or changed alias. */ }
         }
-        catch (InvalidOperationException) { /* Missing/changed alias: do not call it. */ }
+        // The shared fallback enumerates types in the global namespace. For
+        // namespaced roles, require a verified fully qualified candidate.
+        if (hinted.Count > 0 || contract.Namespace.Length > 0)
+        {
+            var match = UniqueProof(hinted);
+            _owners[owner] = match.klass;
+            return Cache[cacheKey] = match.method;
+        }
         var found = runtime.OpaqueClasses(contract.Image)
             .SelectMany(klass => Candidates(klass).Select(method => (klass, method))).ToArray();
         var unique = UniqueProof(found);

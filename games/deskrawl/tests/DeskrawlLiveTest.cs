@@ -122,7 +122,7 @@ public sealed class DeskrawlLiveTest : IModuleLiveTest
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("Stackable inventory reader is missing.");
         var stackables = (IReadOnlyList<AdapterInventoryItem>)stackableMethod.Invoke(adapter, [process])!;
-        LiveTestSupport.Assert(stackables.Count > 0 && stackables.All(item => item.Count > 0),
+        LiveTestSupport.Assert(stackables.All(item => item.Count > 0),
             "Stackable inventory must contain only currently owned items.");
         if (args.Contains("--snapshot-only", StringComparer.OrdinalIgnoreCase))
         {
@@ -138,6 +138,7 @@ public sealed class DeskrawlLiveTest : IModuleLiveTest
             return;
         }
 
+        LiveTestSupport.Assert(stackables.Count > 0, "The live write test needs an owned stackable item.");
         var stackableRoundTrip = args.SingleOrDefault(argument =>
             argument.StartsWith("--roundtrip-stackable=", StringComparison.OrdinalIgnoreCase));
         if (stackableRoundTrip is not null)
